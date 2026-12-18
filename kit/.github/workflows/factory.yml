@@ -58,7 +58,7 @@ jobs:
           claude_args: >-
             --model ${{ contains(github.event.issue.labels.*.name, 'hard') && 'opus' || 'sonnet' }}
             --max-turns 120
-            --allowedTools "Bash(git:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(npm:*),Bash(npx:*),Bash(pip:*),Bash(pytest:*),Bash(ruff:*),Bash(python:*),Edit,Write,Read,Glob,Grep,Task"
+            --allowedTools "Bash(git:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(npm:*),Bash(npx:*),Bash(pip:*),Bash(pytest:*),Bash(ruff:*),Bash(python:*),Edit,Write,Read,Glob,Grep,Task,Agent"
 
   mention:
     if: >-
