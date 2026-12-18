@@ -43,6 +43,27 @@ jobs:
         if: hashFiles('pyproject.toml') != ''
         with:
           python-version: '3.12'
+      - name: Install dependencies
+        if: hashFiles('package-lock.json') != ''
+        run: npm ci
+      - name: Install Python dependencies
+        if: hashFiles('pyproject.toml') != ''
+        run: pip install -e ".[dev]"
+      - name: Unattended permissions (this runner only)
+        run: |
+          # Locally, push / PR / installs "ask" first. Unattended there is nobody to ask, so on this
+          # throwaway runner they become allowed. The deny rules (force-push, push to main, merge) still apply.
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('.claude/settings.json')
+          if p.exists():
+              s = json.loads(p.read_text())
+              perms = s.setdefault('permissions', {})
+              perms.setdefault('allow', []).extend(perms.pop('ask', []))
+              p.write_text(json.dumps(s, indent=2))
+          PY
+          # Keep this runner-only change out of any commit.
+          git update-index --skip-worktree .claude/settings.json 2>/dev/null || true
       - uses: anthropics/claude-code-action@v1
         env:
           # Run factory stations in the foreground: the action ends the session when the

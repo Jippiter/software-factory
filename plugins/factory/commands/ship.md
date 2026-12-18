@@ -27,5 +27,10 @@ Never call an Opus agent outside these cases. Say in your final summary which mo
    - After two rejected rounds with `factory:builder`, do one round with `factory:senior-builder`. If that is rejected too, stop and report: the PR is not opened.
 7. **PR**: push the branch and open a pull request with `gh pr create`: title as a conventional commit, body with what/why/how tested/open questions, which model built it, and `Closes #<issue>` if there is one. Never merge.
 
+## Unattended runs (GitHub Actions)
+Nobody watches these runs, so the issue is the only place a human will look.
+- Before you stop without a PR, for any reason (open questions, a failing station, a denied command), push the branch if it has commits and comment on the issue with `gh issue comment`: what was done, what blocked you, and the branch name.
+- Never end your turn while a station is still running.
+
 ## Final summary
 PR link (or why there is none), complexity rating, models used per station, review rounds, and anything the human should check.
