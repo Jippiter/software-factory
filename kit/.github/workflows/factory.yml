@@ -44,6 +44,10 @@ jobs:
         with:
           python-version: '3.12'
       - uses: anthropics/claude-code-action@v1
+        env:
+          # Run factory stations in the foreground: the action ends the session when the
+          # foreman's turn ends, which would kill background subagents.
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}   # pay-per-use alternative
@@ -72,6 +76,10 @@ jobs:
         with:
           fetch-depth: 0
       - uses: anthropics/claude-code-action@v1
+        env:
+          # Run factory stations in the foreground: the action ends the session when the
+          # foreman's turn ends, which would kill background subagents.
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
