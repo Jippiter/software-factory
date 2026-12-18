@@ -1,0 +1,12 @@
+{
+  "name": "software-factory",
+  "description": "An AI agent software factory for Claude Code: plan, build, test, review, pull request.",
+  "owner": { "name": "Jippiter", "url": "https://github.com/Jippiter" },
+  "plugins": [
+    {
+      "name": "factory",
+      "source": "./plugins/factory",
+      "description": "Plan, build, test and review agents plus /factory:ship. Sonnet by default, Opus for hard work."
+    }
+  ]
+}

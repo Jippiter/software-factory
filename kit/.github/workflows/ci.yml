@@ -1,0 +1,51 @@
+# Tests + lint gate on every PR. Detects Node (package.json) and Python (pyproject.toml).
+# (hashFiles only works in step-level conditions, so this is one job with conditional steps.)
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # ---- Node ----
+      - uses: actions/setup-node@v4
+        if: hashFiles('package-lock.json') != ''
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install (npm)
+        if: hashFiles('package-lock.json') != ''
+        run: npm ci
+      - name: Lint
+        if: hashFiles('package-lock.json') != ''
+        run: npm run lint --if-present
+      - name: Typecheck
+        if: hashFiles('package-lock.json') != '' && hashFiles('tsconfig.json') != ''
+        run: |
+          # Next.js generates route types (LayoutProps, PageProps) before tsc can check them.
+          if node -e "process.exit(require('./package.json').dependencies?.next ? 0 : 1)"; then npx next typegen; fi
+          npx tsc --noEmit
+      - name: Test
+        if: hashFiles('package-lock.json') != ''
+        run: npm test --if-present
+
+      # ---- Python ----
+      - uses: actions/setup-python@v5
+        if: hashFiles('pyproject.toml') != ''
+        with:
+          python-version: '3.12'
+      - name: Install (pip)
+        if: hashFiles('pyproject.toml') != ''
+        run: pip install -e ".[dev]"
+      - name: Ruff
+        if: hashFiles('pyproject.toml') != ''
+        run: ruff check .
+      - name: Pytest
+        if: hashFiles('pyproject.toml') != ''
+        run: pytest

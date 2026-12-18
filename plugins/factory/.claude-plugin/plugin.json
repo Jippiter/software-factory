@@ -1,0 +1,9 @@
+{
+  "name": "factory",
+  "description": "Software factory: planner, builder, tester and reviewer agents (Sonnet), architect and senior-builder (Opus, hard work only), and the /factory:ship, /factory:plan, /factory:review and /factory:backlog commands.",
+  "author": { "name": "Jippiter", "url": "https://github.com/Jippiter" },
+  "homepage": "https://github.com/Jippiter/software-factory",
+  "repository": "https://github.com/Jippiter/software-factory",
+  "license": "MIT",
+  "keywords": ["workflow", "agents", "pull-requests", "cost"]
+}
